@@ -49,8 +49,8 @@ export default function Home() {
      * - Limite : 3 événements maximum
      */
     const upcomingEvents = events
-        ?.filter(event => new Date(event.date) >= new Date())
-        .sort((a, b) => new Date(a.date) - new Date(b.date))
+        ?.filter(event => new Date(`${event.date}T${event.time || '00:00'}`) >= new Date())
+        .sort((a, b) => new Date(`${a.date}T${a.time || '00:00'}`) - new Date(`${b.date}T${b.time || '00:00'}`))
         .slice(0, 3);
 
     return (

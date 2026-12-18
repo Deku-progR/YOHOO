@@ -13,7 +13,7 @@ if (!db.prepare('SELECT id FROM migration_status WHERE id = ?').get('content-v1'
     db.exec('BEGIN IMMEDIATE');
     try {
         if (!db.prepare('SELECT id FROM migration_status WHERE id = ?').get('content-v1')) {
-            for (const e of seed('events')) db.prepare('INSERT OR IGNORE INTO events VALUES (?, ?, NULL)').run(String(e.id), JSON.stringify(e));
+            for (const e of seed('events')) db.prepare('INSERT OR IGNORE INTO events VALUES (?, ?, ?)').run(String(e.id), JSON.stringify(e), 'demo-local');
             for (const c of seed('categories')) db.prepare('INSERT OR IGNORE INTO categories VALUES (?, ?)').run(String(c.id), JSON.stringify(c));
             for (const r of seed('inscriptions')) db.prepare('INSERT OR IGNORE INTO registrations VALUES (?, ?, ?)').run(String(r.id), String(r.user), String(r.event));
             for (const c of seed('contacts')) db.prepare('INSERT OR IGNORE INTO contacts VALUES (?, ?)').run(String(c.id), JSON.stringify(c));

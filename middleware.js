@@ -54,6 +54,7 @@ const PUBLIC_PATHS = [
     '/api/categories',// Reading categories is public
     '/api/contact',   // Contact form is public
     '/api/users',     // User registration is public (POST without auth)
+    '/users/new',    // Registration page is public (no account needed to sign up)
     '/_next',         // Next.js internal assets
     '/favicon.ico',
     '/events/',       // Individual event pages are public to read

@@ -14,6 +14,7 @@
  * de sécurité (pas de hash, pas de JWT en dev).
  */
 
+import Link from "next/link";
 import { useLogin } from "@/hooks/useLogin";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -120,6 +121,12 @@ export default function LoginPage() {
                         {/* ==================== BOUTON SUBMIT ==================== */}
                         <Button type="submit" className="w-full">{"\n                            Войти\n                        "}</Button>
                     </form>
+                    <p className="mt-5 text-center text-sm text-gray-600">
+                        Нет аккаунта?{" "}
+                        <Link href="/users/new" className="font-medium text-indigo-600 hover:text-indigo-500">
+                            Зарегистрироваться
+                        </Link>
+                    </p>
                 </CardContent>
             </Card>
         </div>
